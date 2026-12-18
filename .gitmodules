@@ -1,0 +1,3 @@
+[submodule "chatlog_alpha"]
+	path = chatlog_alpha
+	url = https://github.com/waawei/chatlog_alpha.git

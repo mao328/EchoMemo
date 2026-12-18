@@ -1,0 +1,7 @@
+parsed/
+__pycache__/
+build/
+*.spec
+node_modules/
+dist/
+.deps/

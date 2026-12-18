@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>微信记录 · 本地查阅</title>
+<style>
+body{max-width:860px;margin:auto;padding:0 5%;background:#f5f7f6;color:#193632;font:16px/1.65 system-ui}
+header{position:sticky;top:0;padding:20px 0;background:#f5f7f6}
+h1{font-size:22px;margin:0 0 12px}input,button{border:1px solid #cbdad6;border-radius:8px;padding:10px;background:white;font:inherit}
+input{width:100%;box-sizing:border-box}nav{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+span{margin-right:auto}button:enabled{cursor:pointer;color:#006852}
+article{margin-bottom:12px;background:white;border-radius:12px;padding:16px;overflow-wrap:anywhere}
+b{color:#006852}small{display:block;color:#586d69}div{white-space:pre-wrap;margin-top:8px}
+</style>
+<header><h1>微信记录 · 本地查阅</h1>
+<input id="search" type="search" placeholder="搜索消息、发送人、会话或日期">
+<nav><span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></nav></header>
+<main></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), rows=JSON.parse($('data').textContent), main=document.querySelector('main')
+let page=0
+function show(){
+ const q=$('search').value.trim().toLowerCase()
+ const list=rows.filter(r=>[r.time,r.sender,r.chat,r.content].join(' ').toLowerCase().includes(q))
+ $('count').textContent=list.length+' 条 · '+(list.length?page+1:0)+' / '+Math.ceil(list.length/100)+' 页'
+ $('prev').disabled=!page
+ $('next').disabled=(page+1)*100>=list.length
+ main.replaceChildren()
+ for(const r of list.slice(page*100,page*100+100)){
+  const a=document.createElement('article')
+  for(const [tag,text] of [['b',r.sender],['small',[r.time,r.chat,r.type,r.source].filter(Boolean).join(' · ')],['div',r.content||'［无文本内容］']]){
+   const el=document.createElement(tag);el.textContent=text;a.append(el)
+  }
+  main.append(a)
+ }
+ window.scrollTo(0,0)
+}
+$('search').oninput=()=>{page=0;show()}
+$('prev').onclick=()=>{page--;show()}
+$('next').onclick=()=>{page++;show()}
+show()
+</script></html>
