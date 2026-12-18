@@ -169,7 +169,7 @@ if __name__ == "__main__":
         sys.path.insert(0, str(ROOT / ".deps"))
     import webview
     api = Library()
-    window = webview.create_window("拾光 · 微信记录", str(ROOT / "dist/index.html"),
+    window = webview.create_window("拾语 · EchoMemo", str(ROOT / "dist/index.html"),
                                    js_api=api, width=1220, height=810, min_size=(940,640),
                                    background_color="#f6f8f7")
     webview.start(gui="edgechromium")

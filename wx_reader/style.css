@@ -46,3 +46,4 @@ h1{font-size:21px;margin:0 0 6px}
 .formats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
 .formats button{border:1px solid var(--line);padding:14px;justify-content:space-between;font-weight:bold}
 .formats .active{border-color:var(--g)}.formats small{font-weight:400}
+.credit{justify-content:center;padding:0 8px 12px;font-size:11px;color:#647a73}

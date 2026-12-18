@@ -81,7 +81,7 @@ if(window.pywebview?.api)init();else window.addEventListener('pywebviewready',in
 </script>
 <template>
 <aside>
- <header><i class="logo"><MessagesSquare :size="23"/></i><b>拾光</b><span>微信记录</span>
+ <header><i class="logo"><MessagesSquare :size="23"/></i><b>拾语</b><span>EchoMemo</span>
  <button title="刷新会话" @click="refresh" :disabled="loading||status.key||pending.length"><RefreshCw :class="{spin:loading}"/></button></header>
  <label><Search/><input v-model="query" placeholder="搜索会话或微信号"><X v-if="query" @click="query=''"/></label>
  <nav><button v-for="(t,i) in ['全部会话','群聊','已保存']" :class="{on:tab===i}" @click="tab=i">{{t}}</button></nav>
@@ -98,6 +98,7 @@ if(window.pywebview?.api)init();else window.addEventListener('pywebviewready',in
  <footer v-if="checked.length"><button @click="checked=[]">清空</button><button class="primary" @click="sync([...checked])">加入解析队列 ({{checked.length}})</button></footer>
  <footer v-else><span><u :class="{online:connected}"></u>{{loading?'正在连接':connected?'本地服务在线':'离线模式'}}</span>
  <button @click="api.open_folder('')"><FolderOpen/>存储目录</button></footer>
+ <small class="credit" title="感谢 waawei/chatlog_alpha 的作者和贡献者提供本地会话与历史消息接口">感谢 Chatlog Alpha 提供解析支持</small>
 </aside>
 <main>
  <div class="notice good" v-if="receipt"><span style="overflow-wrap:anywhere">{{receipt}}</span><X @click="receipt=''"/></div>

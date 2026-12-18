@@ -2,7 +2,7 @@
 
 ## Windows 统一入口
 
-双击项目根目录的 WeixinQueue.exe，打开「拾光」桌面窗口。请保留同目录下的 chatlog_alpha/bin/chatlog-alpha.exe。入口先检查本地接口，连接被拒且进程不存在时会打开 Chatlog Alpha 正常菜单。若服务未就绪，窗口会重试 30 次。关闭查看器不会关闭 Chatlog Alpha。构建成功后仅保留 WeixinQueue.exe，清理根目录里已知的旧版入口。
+双击项目根目录的 EchoMemo.exe，打开「拾语」桌面窗口。请保留同目录下的 chatlog_alpha/bin/chatlog-alpha.exe。入口先检查本地接口，连接被拒且进程不存在时会打开 Chatlog Alpha 正常菜单。若服务未就绪，窗口会重试 30 次。关闭查看器不会关闭 Chatlog Alpha。构建成功后仅保留 EchoMemo.exe，清理根目录里已知的旧版入口。
 
 ## 多会话队列
 
@@ -31,7 +31,7 @@ python wx_reader/reader.py "D:\exports\message_0.db" -o wx_reader/parsed/db0
 
 ## 桌面版构建
 
-在 wx_reader 目录使用 Node.js、Python 3.11 和 Windows WebView2 运行时。前端使用 Vue 3 和 Vite，桌面桥接由 pywebview 提供。构建完成后运行上层目录的 WeixinQueue.exe。
+在 wx_reader 目录使用 Node.js、Python 3.11 和 Windows WebView2 运行时。前端使用 Vue 3 和 Vite，桌面桥接由 pywebview 提供。构建完成后运行上层目录的 EchoMemo.exe。
 
 ~~~powershell
 npm.cmd ci
